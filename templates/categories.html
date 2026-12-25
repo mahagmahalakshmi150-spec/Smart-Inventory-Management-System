@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h2>Categories</h2><form method="post" class="panel"><label>Category name<input name="category_name" required></label><button>Add category</button></form><table><tr><th>ID</th><th>Category</th></tr>{% for c in rows %}<tr><td>{{c.category_id}}</td><td>{{c.category_name}}</td></tr>{% endfor %}</table>{% endblock %}

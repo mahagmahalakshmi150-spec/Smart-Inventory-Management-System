@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS smart_inventory;
+USE smart_inventory;
+CREATE TABLE IF NOT EXISTS categories (category_id INT AUTO_INCREMENT PRIMARY KEY, category_name VARCHAR(100) NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS suppliers (supplier_id INT AUTO_INCREMENT PRIMARY KEY, supplier_name VARCHAR(120) NOT NULL, phone VARCHAR(20), email VARCHAR(120));
+CREATE TABLE IF NOT EXISTS products (product_id INT AUTO_INCREMENT PRIMARY KEY, product_name VARCHAR(120) NOT NULL, category_id INT, price DECIMAL(10,2) NOT NULL DEFAULT 0, quantity INT NOT NULL DEFAULT 0, reorder_level INT NOT NULL DEFAULT 5, FOREIGN KEY (category_id) REFERENCES categories(category_id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS purchases (purchase_id INT AUTO_INCREMENT PRIMARY KEY, supplier_id INT, purchase_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, total_amount DECIMAL(10,2) NOT NULL DEFAULT 0, FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS purchase_items (purchase_item_id INT AUTO_INCREMENT PRIMARY KEY, purchase_id INT NOT NULL, product_id INT NOT NULL, quantity INT NOT NULL, unit_cost DECIMAL(10,2) NOT NULL, FOREIGN KEY (purchase_id) REFERENCES purchases(purchase_id), FOREIGN KEY (product_id) REFERENCES products(product_id));
+CREATE TABLE IF NOT EXISTS sales (sale_id INT AUTO_INCREMENT PRIMARY KEY, sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, total_amount DECIMAL(10,2) NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS sale_items (sale_item_id INT AUTO_INCREMENT PRIMARY KEY, sale_id INT NOT NULL, product_id INT NOT NULL, quantity INT NOT NULL, unit_price DECIMAL(10,2) NOT NULL, FOREIGN KEY (sale_id) REFERENCES sales(sale_id), FOREIGN KEY (product_id) REFERENCES products(product_id));
+INSERT IGNORE INTO categories(category_name) VALUES ('Stationery'),('Electronics'),('Groceries'),('Other');
